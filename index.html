@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1b">
+  <title>Nova — Premium Calculator</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="shell">
+    <header class="page-header">
+      <a class="brand" href="#" aria-label="Nova calculator home">
+        <span class="brand-mark">✳</span>
+        <span>NOVA <b>CALCULATOR</b></span>
+      </a>
+
+      <div class="header-actions">
+        <button class="icon-button" id="themeToggle"
+          aria-label="Switch color theme" title="Switch theme">
+          <span id="themeIcon">☼</span>
+        </button>
+
+        <button class="icon-button" id="historyToggle"
+          aria-label="Toggle calculation history" title="History">
+          ◷
+        </button>
+      </div>
+    </header>
+
+    <section class="workspace">
+
+      <!-- Calculator -->
+      <section class="calculator glass" aria-label="Calculator">
+
+        <div class="calc-toolbar">
+          <div class="mode-switch" role="group"
+            aria-label="Calculator mode">
+
+            <button class="mode-button active"
+              id="standardMode" aria-pressed="true">
+              Standard
+            </button>
+
+            <button class="mode-button"
+              id="scientificMode" aria-pressed="false">
+              Scientific
+            </button>
+
+            <span class="mode-indicator"
+              id="modeIndicator"></span>
+          </div>
+
+          <div class="angle-switch"
+            title="Trigonometry angle unit">
+
+            <button id="degreeMode"
+              class="angle-button active"
+              aria-pressed="true">
+              DEG
+            </button>
+
+            <button id="radianMode"
+              class="angle-button"
+              aria-pressed="false">
+              RAD
+            </button>
+          </div>
+        </div>
+
+        <!-- Display -->
+        <section class="display"
+          aria-live="polite" aria-atomic="true">
+
+          <div class="display-meta">
+            <span id="modeLabel">STANDARD MODE</span>
+            <span id="memoryIndicator" hidden>M</span>
+          </div>
+
+          <div class="expression" id="expression"
+            aria-label="Current expression">
+            0
+          </div>
+
+          <div class="result-row">
+            <div class="result" id="result">0</div>
+
+            <button class="copy-button"
+              id="copyResult"
+              aria-label="Copy result"
+              title="Copy result">
+              ▢
+            </button>
+          </div>
+
+          <div class="display-message"
+            id="message" role="status">
+          </div>
+        </section>
+
+        <!-- Memory Functions -->
+        <section class="memory-row"
+          aria-label="Memory functions">
+
+          <button class="memory-key"
+            data-action="memory-clear">MC</button>
+
+          <button class="memory-key"
+            data-action="memory-recall">MR</button>
+
+          <button class="memory-key"
+            data-action="memory-add">M+</button>
+
+          <button class="memory-key"
+            data-action="memory-subtract">M−</button>
+        </section>
+
+        <!-- Scientific Calculator Buttons -->
+        <section class="scientific-keys"
+          id="scientificKeys"
+          aria-label="Scientific calculator keys"
+          hidden>
+
+          <button class="key function"
+            data-insert="sin(">sin</button>
+
+          <button class="key function"
+            data-insert="cos(">cos</button>
+
+          <button class="key function"
+            data-insert="tan(">tan</button>
+
+          <button class="key function"
+            data-insert="sqrt(">√</button>
+
+          <button class="key function"
+            data-insert="log(">log</button>
+
+          <button class="key function"
+            data-insert="ln(">ln</button>
+
+          <button class="key function"
+            data-insert="^2">x²</button>
+
+          <button class="key function"
+            data-insert="^3">x³</button>
+
+          <button class="key function"
+            data-insert="^">xʸ</button>
+
+          <button class="key function"
+            data-insert="!">n!</button>
+
+          <button class="key function"
+            data-insert="pi">π</button>
+
+          <button class="key function"
+            data-insert="e">e</button>
+
+          <button class="key function"
+            data-insert="(">(</button>
+
+          <button class="key function"
+            data-insert=")">)</button>
+
+          <button class="key function"
+            data-action="delete">DEL</button>
+
+          <button class="key function"
+            data-action="clear">AC</button>
+        </section>
+
+        <!-- Standard Calculator Keypad -->
+        <section class="keypad"
+          aria-label="Calculator keypad">
+
+          <button class="key utility"
+            data-action="clear"
+            aria-label="All clear">AC</button>
+
+          <button class="key utility"
+            data-action="sign"
+            aria-label="Change sign">±</button>
+
+          <button class="key utility"
+            data-action="percent"
+            aria-label="Percent">%</button>
+
+          <button class="key operator"
+            data-insert="÷"
+            aria-label="Divide">÷</button>
+
+          <button class="key" data-insert="7">7</button>
+          <button class="key" data-insert="8">8</button>
+          <button class="key" data-insert="9">9</button>
+
+          <button class="key operator"
+            data-insert="×">×</button>
+
+          <button class="key" data-insert="4">4</button>
+          <button class="key" data-insert="5">5</button>
+          <button class="key" data-insert="6">6</button>
+
+          <button class="key operator"
+            data-insert="−">−</button>
+
+          <button class="key" data-insert="1">1</button>
+          <button class="key" data-insert="2">2</button>
+          <button class="key" data-insert="3">3</button>
+
+          <button class="key operator"
+            data-insert="+">+</button>
+
+          <button class="key zero"
+            data-insert="0">0</button>
+
+          <button class="key" data-insert=".">.</button>
+
+          <button class="key equals"
+            data-action="equals"
+            aria-label="Equals">=</button>
+        </section>
+
+        <footer class="calc-footer">
+          <span>Precision, made simple.</span>
+          <span>⌨ Keyboard ready</span>
+        </footer>
+      </section>
+
+      <!-- Calculation History -->
+      <aside class="history-panel glass"
+        id="historyPanel"
+        aria-label="Calculation history"
+        aria-hidden="true">
+
+        <div class="history-heading">
+          <div>
+            <span class="eyebrow">YOUR ACTIVITY</span>
+            <h2>History</h2>
+          </div>
+
+          <button class="text-button"
+            id="clearHistory">
+            Clear all
+          </button>
+        </div>
+
+        <div class="history-list" id="historyList">
+          <p class="empty-history">
+            Your calculations will appear here.
+          </p>
+        </div>
+
+        <p class="history-note">
+          Select a result to use it again.
+        </p>
+      </aside>
+
+    </section>
+
+    <div class="toast"
+      id="toast"
+      role="status"
+      aria-live="polite">
+    </div>
+
+    <footer class="page-footer">
+      NOVA CALCULATOR
+      <span>•</span>
+      BUILT FOR EVERYDAY CLARITY
+    </footer>
+  </main>
+
+  <!-- JavaScript -->
+  <script src="./script.js"></script>
+
+</body>
+</html>
